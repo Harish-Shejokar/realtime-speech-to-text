@@ -1,0 +1,8 @@
+{
+  "name": "speech-to-text",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix backend install && npm --prefix frontend install && npm --prefix frontend run build",
+    "start": "npm --prefix backend start"
+  }
+}
