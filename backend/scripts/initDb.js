@@ -9,6 +9,7 @@ const conn = await mysql.createConnection({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   multipleStatements: true,
+  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
 })
 await conn.query(fs.readFileSync(new URL('../sql/schema.sql', import.meta.url), 'utf8'))
 console.log('Database and table ready')

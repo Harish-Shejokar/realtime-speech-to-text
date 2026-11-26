@@ -1,5 +1,8 @@
 import 'dotenv/config'
 import http from 'node:http'
+import path from 'node:path'
+import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import express from 'express'
 import cors from 'cors'
 import transcriptionRoutes from './routes/transcriptions.js'
@@ -11,6 +14,15 @@ app.use(express.json())
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }))
 app.use('/api/transcriptions', transcriptionRoutes)
+
+app.use('/api', (req, res) => res.status(404).json({ error: 'not found' }))
+
+// In production the backend also serves the built React app (frontend/dist), so there is one URL
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../frontend/dist')
+if (fs.existsSync(dist)) {
+  app.use(express.static(dist))
+  app.get('/{*splat}', (req, res) => res.sendFile(path.join(dist, 'index.html')))
+}
 
 // Express 5 forwards errors from async handlers here
 app.use((err, req, res, next) => {
