@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS speech_to_text
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE speech_to_text;
+
+CREATE TABLE IF NOT EXISTS transcriptions (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  text       TEXT NOT NULL,
+  language   VARCHAR(20) DEFAULT 'hi-en',
+  duration   INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
